@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #b71c1c;
+      --rojo-claro: #d32f2f;
+      --verde: #1b5e20;
+      --verde-claro: #2e7d32;
+      --crema: #fff8ee;
+      --texto: #2c2c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, var(--verde) 0%, #0d3b14 50%, var(--rojo) 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: var(--texto);
+    }
+
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 820px;
+      background: var(--crema);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border: 6px solid #fff;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      display: block;
+      height: 14px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        45deg,
+        var(--rojo-claro),
+        var(--rojo-claro) 20px,
+        #fff 20px,
+        #fff 40px,
+        var(--verde-claro) 40px,
+        var(--verde-claro) 60px
+      );
+    }
+
+    .content {
+      padding: 40px 46px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      color: var(--rojo);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    p {
+      font-size: 1.12rem;
+      line-height: 1.75;
+      color: #3a3a3a;
+      font-weight: 500;
+      white-space: pre-line;
+      margin-bottom: 30px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      background: var(--rojo);
+      color: #fff;
+      padding: 11px 24px;
+      border-radius: 999px;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: var(--verde);
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 600px) {
+      .content { padding: 28px 22px; }
+      h1 { font-size: 1.85rem; }
+      p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="content">
+      <span class="badge">
+        <!-- ✍️ AQUÍ ESCRIBE LA ETIQUETA -->
+        Para ti
+      </span>
+      <h1>
+        <!-- ✍️ AQUÍ ESCRIBE EL TÍTULO -->
+        Lo que pienso de ti🌹
+      </h1>
+      <p>
+        <!-- ✍️ AQUÍ ESCRIBE TU PÁRRAFO -->
+       Eres una persona maravillosa, la verdad eres una de las únicas personas que amo de verdad y siempre apoyare incondicionalmente, eres lo mejor que me ah pasado y la verdad nunca me voy a arrepentir de haberte conocido, eres simpatica, enojona , y lo mejor de todo , eres tu. 
+
+      </p>
+      <a class="back-btn" href="../">← Volver al menú</a>
+    </div>
+  </main>
+
+  <script>
+    for (let i = 0; i < 20; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snow';
+      flake.textContent = '❤';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = 6 + Math.random() * 8 + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      flake.style.fontSize = 0.7 + Math.random() * 0.8 + 'rem';
+      document.body.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
