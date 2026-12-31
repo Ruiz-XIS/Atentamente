@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale1.0" />
   <title>Para ti</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -36,7 +36,7 @@
 
       /* --- FONDO --- */
       background-color: #ffffff;
-      background-image: url('reze.jfif');
+      background-image: url('./reze.jfif');
       background-position: 18% center;
       background-repeat: no-repeat;
       background-attachment: fixed;
@@ -234,6 +234,7 @@
       line-height: 1.6;
       color: #334155;
       margin-bottom: 24px;
+      white-space: pre-line;
     }
 
     .close-btn {
@@ -270,30 +271,30 @@
   </div>
 
   <div class="grid">
-    <!-- Columna izquierda: 2 botones vacíos -->
+    <!-- Columna izquierda -->
     <div class="card left">
       <h2>Izquierda</h2>
       <div class="btn-list">
-        <button class="menu-btn">
+        <button class="menu-btn" onclick="location.href='./boton-izquierdo-1/'">
           <span>Para ti ❤</span>
           <span class="arrow">→</span>
         </button>
-        <button class="menu-btn">
-          <span>Lo que me gusta de ti </span>
+        <button class="menu-btn" onclick="location.href='./boton-izquierdo-2/'">
+          <span>Lo que me gusta de ti</span>
           <span class="arrow">→</span>
         </button>
       </div>
     </div>
 
-    <!-- Columna derecha: 2 botones vacíos -->
+    <!-- Columna derecha -->
     <div class="card right">
       <h2>Derecha</h2>
       <div class="btn-list">
-        <button class="menu-btn">
+        <button class="menu-btn" onclick="location.href='./boton-derecho-1/'">
           <span>Lo valiosa que eres 🌹</span>
           <span class="arrow">→</span>
         </button>
-        <button class="menu-btn">
+        <button class="menu-btn" onclick="location.href='./boton-derecho-2/'">
           <span>Finalizacion asi bien aca</span>
           <span class="arrow">→</span>
         </button>
