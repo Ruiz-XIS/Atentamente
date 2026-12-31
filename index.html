@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti - Menú de Presentación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card-bg: #ffffff;
+      --primary: #b91c1c;      /* Rojo elegante */
+      --secondary: #15803d;    /* Verde elegante */
+      --btn-bg: #f1f5f9;
+      --btn-hover: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Contenedor de las 2 columnas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card.left h2 {
+      color: var(--primary);
+    }
+
+    .card.right h2 {
+      color: var(--secondary);
+    }
+
+    .btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--btn-bg);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .menu-btn:hover {
+      background: var(--btn-hover);
+      transform: translateX(3px);
+    }
+
+    .menu-btn .arrow {
+      font-size: 1.1rem;
+      color: #475569;
+      transition: transform 0.2s ease;
+    }
+
+    .menu-btn:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Botón inferior "No presionar" */
+    .danger-wrap {
+      margin-top: 28px;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .danger-btn {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 32px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .danger-btn:hover {
+      background: #dc2626;
+      transform: scale(1.03);
+    }
+
+    /* Modal (ventana emergente) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal h3 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .modal p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 24px;
+      white-space: pre-line;
+    }
+
+    .close-btn {
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #334155;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Feliz Post Navidad</h1>
+    <p>Elige una sección para abrir</p>
+  </div>
+
+  <div class="grid">
+    <!-- Columna izquierda: 4 botones -->
+    <div class="card left">
+      <h2>Parte 1: El Inicio</h2>
+      <div class="btn-list">
+        <button class="menu-btn" onclick="openSlide('inicio1')">
+          <span>1. Para ti</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('inicio2')">
+          <span>2. Extraño conocernos</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('inicio3')">
+          <span>3. Oscuros momentos</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('inicio4')">
+          <span>4. Ayudarte</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Columna derecha: 4 botones -->
+    <div class="card right">
+      <h2>Parte 2: Nuestra Amistad</h2>
+      <div class="btn-list">
+        <button class="menu-btn" onclick="openSlide('amistad1')">
+          <span>5. Acercamiento</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('amistad2')">
+          <span>6. Lo que pienso de ti</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('amistad3')">
+          <span>7. Momentos favoritos</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="menu-btn" onclick="openSlide('amistad4')">
+          <span>8. Feliz Navidad</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón de abajo -->
+  <div class="danger-wrap">
+    <button class="danger-btn" onclick="openSlide('secreto')">
+      No presionar
+    </button>
+  </div>
+
+  <!-- Ventana emergente para mostrar cada diapositiva -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeOnBg(event)">
+    <div class="modal">
+      <h3 id="modalTitle">Título</h3>
+      <p id="modalText">Texto...</p>
+      <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    // Aquí puedes editar los títulos y textos de cada botón
+    const content = {
+      inicio1: {
+        title: "Para ti",
+        text: "Aquí va tu mensaje de introducción: explica por qué decidiste hacer este detalle y cómo empezó todo."
+      },
+      inicio2: {
+        title: "Extraño conocernos",
+        text: "Cuenta la anécdota de cómo se conocieron y por qué no te arrepientes de haber coincidido."
+      },
+      inicio3: {
+        title: "Oscuros momentos",
+        text: "Escribe los momentos chistosos o raros del principio, las desveladas jugando o alguna anécdota que siempre recuerdan."
+      },
+      inicio4: {
+        title: "Ayudarte",
+        text: "Espacio para hablar de la confianza, los consejos que se han dado y cuánto valoras su crecimiento."
+      },
+      amistad1: {
+        title: "Acercamiento",
+        text: "Habla de las pláticas nocturnas, quedarse en llamada y cómo se volvieron mejores amigos."
+      },
+      amistad2: {
+        title: "Lo que pienso de ti",
+        text: "Aquí va el mensaje principal: lo importante que es su amistad y que siempre tendrá tu apoyo."
+      },
+      amistad3: {
+        title: "Momentos favoritos",
+        text: "Puedes poner una lista de chistes internos, partidas o recuerdos favoritos de este año."
+      },
+      amistad4: {
+        title: "Feliz Navidad",
+        text: "Gracias por ser parte de este año. ¡Que se vengan muchos recuerdos más!"
+      },
+      secreto: {
+        title: "Te dije que no presionaras",
+        text: "Bueno, ya que le diste clic... recuerda que me debes una pizza y que te quiero mucho."
+      }
+    };
+
+    const overlay = document.getElementById('modalOverlay');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+
+    function openSlide(key) {
+      const data = content[key];
+      modalTitle.textContent = data.title;
+      modalText.textContent = data.text;
+      overlay.classList.add('open');
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+    }
+
+    function closeOnBg(event) {
+      if (event.target === overlay) closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
