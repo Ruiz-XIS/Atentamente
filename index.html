@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para ti - Menú de Presentación</title>
+  <title>Para ti</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card-bg: #ffffff;
-      --primary: #b91c1c;      /* Rojo elegante */
-      --secondary: #15803d;    /* Verde elegante */
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #b91c1c;
+      --secondary: #15803d;
       --btn-bg: #f1f5f9;
       --btn-hover: #e2e8f0;
       --text: #1e293b;
@@ -26,7 +25,6 @@
 
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -34,6 +32,38 @@
       align-items: center;
       justify-content: center;
       padding: 32px 20px;
+      overflow-x: hidden;
+
+      /* --- AQUÍ PUEDES DECORAR EL FONDO --- */
+      /* Opción 1 (actual): Degradado con puntos sutiles */
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(185, 28, 28, 0.12), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(21, 128, 61, 0.12), transparent 35%),
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* Nieve flotante decorativa */
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: rgba(185, 28, 28, 0.25); /* Cambia a #fff si usas fondo oscuro */
+      font-size: 1rem;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .header, .grid, .danger-wrap {
+      position: relative;
+      z-index: 1;
     }
 
     .header {
@@ -58,19 +88,20 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
       width: 100%;
-      max-width: 920px;
+      max-width: 820px;
     }
 
     .card {
       background: var(--card-bg);
+      backdrop-filter: blur(6px);
       border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border);
     }
 
     .card h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       padding-bottom: 14px;
       margin-bottom: 18px;
@@ -124,11 +155,11 @@
       transform: translateX(4px);
     }
 
-    /* Botón inferior "No presionar" */
+    /* Botón inferior "No tocar" */
     .danger-wrap {
       margin-top: 28px;
       width: 100%;
-      max-width: 920px;
+      max-width: 820px;
       display: flex;
       justify-content: center;
     }
@@ -138,21 +169,21 @@
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 14px 32px;
+      padding: 14px 36px;
       font-family: inherit;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
       transition: background 0.2s, transform 0.15s;
     }
 
     .danger-btn:hover {
       background: #dc2626;
-      transform: scale(1.03);
+      transform: scale(1.04);
     }
 
-    /* Modal (ventana emergente) */
+    /* Modal para el botón "No tocar" */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -172,9 +203,10 @@
     .modal {
       background: #fff;
       border-radius: 18px;
-      max-width: 560px;
+      max-width: 480px;
       width: 100%;
       padding: 32px;
+      text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
       animation: popIn 0.22s ease;
     }
@@ -185,17 +217,16 @@
     }
 
     .modal h3 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--primary);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal p {
       font-size: 1rem;
-      line-height: 1.65;
+      line-height: 1.6;
       color: #334155;
       margin-bottom: 24px;
-      white-space: pre-line;
     }
 
     .close-btn {
@@ -203,15 +234,11 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .close-btn:hover {
-      background: #334155;
     }
 
     @media (max-width: 720px) {
@@ -224,123 +251,62 @@
 <body>
 
   <div class="header">
-    <h1>Feliz Post Navidad</h1>
-    <p>Elige una sección para abrir</p>
+    <h1>Título</h1>
+    <p>Subtítulo</p>
   </div>
 
   <div class="grid">
-    <!-- Columna izquierda: 4 botones -->
+    <!-- Columna izquierda: 2 botones vacíos -->
     <div class="card left">
-      <h2>Parte 1: El Inicio</h2>
+      <h2>Izquierda</h2>
       <div class="btn-list">
-        <button class="menu-btn" onclick="openSlide('inicio1')">
-          <span>1. Para ti</span>
+        <button class="menu-btn">
+          <span>Botón 1</span>
           <span class="arrow">→</span>
         </button>
-        <button class="menu-btn" onclick="openSlide('inicio2')">
-          <span>2. Extraño conocernos</span>
-          <span class="arrow">→</span>
-        </button>
-        <button class="menu-btn" onclick="openSlide('inicio3')">
-          <span>3. Oscuros momentos</span>
-          <span class="arrow">→</span>
-        </button>
-        <button class="menu-btn" onclick="openSlide('inicio4')">
-          <span>4. Ayudarte</span>
+        <button class="menu-btn">
+          <span>Botón 2</span>
           <span class="arrow">→</span>
         </button>
       </div>
     </div>
 
-    <!-- Columna derecha: 4 botones -->
+    <!-- Columna derecha: 2 botones vacíos -->
     <div class="card right">
-      <h2>Parte 2: Nuestra Amistad</h2>
+      <h2>Derecha</h2>
       <div class="btn-list">
-        <button class="menu-btn" onclick="openSlide('amistad1')">
-          <span>5. Acercamiento</span>
+        <button class="menu-btn">
+          <span>Botón 3</span>
           <span class="arrow">→</span>
         </button>
-        <button class="menu-btn" onclick="openSlide('amistad2')">
-          <span>6. Lo que pienso de ti</span>
-          <span class="arrow">→</span>
-        </button>
-        <button class="menu-btn" onclick="openSlide('amistad3')">
-          <span>7. Momentos favoritos</span>
-          <span class="arrow">→</span>
-        </button>
-        <button class="menu-btn" onclick="openSlide('amistad4')">
-          <span>8. Feliz Navidad</span>
+        <button class="menu-btn">
+          <span>Botón 4</span>
           <span class="arrow">→</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Botón de abajo -->
+  <!-- Botón de abajo en medio -->
   <div class="danger-wrap">
-    <button class="danger-btn" onclick="openSlide('secreto')">
-      No presionar
+    <button class="danger-btn" onclick="openModal()">
+      No tocar
     </button>
   </div>
 
-  <!-- Ventana emergente para mostrar cada diapositiva -->
+  <!-- Ventana emergente solo para "No tocar" -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeOnBg(event)">
     <div class="modal">
-      <h3 id="modalTitle">Título</h3>
-      <p id="modalText">Texto...</p>
+      <h3>Te dije que no tocaras</h3>
+      <p>Aquí puedes poner el mensaje sorpresa o broma que quieras.</p>
       <button class="close-btn" onclick="closeModal()">Cerrar</button>
     </div>
   </div>
 
   <script>
-    // Aquí puedes editar los títulos y textos de cada botón
-    const content = {
-      inicio1: {
-        title: "Para ti",
-        text: "Aquí va tu mensaje de introducción: explica por qué decidiste hacer este detalle y cómo empezó todo."
-      },
-      inicio2: {
-        title: "Extraño conocernos",
-        text: "Cuenta la anécdota de cómo se conocieron y por qué no te arrepientes de haber coincidido."
-      },
-      inicio3: {
-        title: "Oscuros momentos",
-        text: "Escribe los momentos chistosos o raros del principio, las desveladas jugando o alguna anécdota que siempre recuerdan."
-      },
-      inicio4: {
-        title: "Ayudarte",
-        text: "Espacio para hablar de la confianza, los consejos que se han dado y cuánto valoras su crecimiento."
-      },
-      amistad1: {
-        title: "Acercamiento",
-        text: "Habla de las pláticas nocturnas, quedarse en llamada y cómo se volvieron mejores amigos."
-      },
-      amistad2: {
-        title: "Lo que pienso de ti",
-        text: "Aquí va el mensaje principal: lo importante que es su amistad y que siempre tendrá tu apoyo."
-      },
-      amistad3: {
-        title: "Momentos favoritos",
-        text: "Puedes poner una lista de chistes internos, partidas o recuerdos favoritos de este año."
-      },
-      amistad4: {
-        title: "Feliz Navidad",
-        text: "Gracias por ser parte de este año. ¡Que se vengan muchos recuerdos más!"
-      },
-      secreto: {
-        title: "Te dije que no presionaras",
-        text: "Bueno, ya que le diste clic... recuerda que me debes una pizza y que te quiero mucho."
-      }
-    };
-
     const overlay = document.getElementById('modalOverlay');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalText = document.getElementById('modalText');
 
-    function openSlide(key) {
-      const data = content[key];
-      modalTitle.textContent = data.title;
-      modalText.textContent = data.text;
+    function openModal() {
       overlay.classList.add('open');
     }
 
@@ -352,9 +318,17 @@
       if (event.target === overlay) closeModal();
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
+    // Genera copos flotantes en el fondo
+    for (let i = 0; i < 20; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snow';
+      flake.textContent = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = 7 + Math.random() * 9 + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      flake.style.fontSize = 0.7 + Math.random() * 0.8 + 'rem';
+      document.body.appendChild(flake);
+    }
   </script>
 </body>
 </html>
